@@ -11,7 +11,6 @@ def main():
     
     # 1. Gọi API để lấy danh sách deal
     all_deals = get_top_deals()
-    
     if not all_deals:
         print("❌ Không tìm thấy deal nào hoặc lỗi API.")
         return
