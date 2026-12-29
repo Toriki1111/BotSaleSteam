@@ -60,9 +60,11 @@ def send_to_discord(deals):
         }
         
         # 5. Thực hiện gửi request
-        response = requests.post(webhook_url, json=payload)
-        
-        if response.status_code == 204:
-            print(f"✅ Sent complete part {part_number}")
-        else:
-            print(f"❌ ERR Part {part_number}: {response.status_code} - {response.text}")
+        try:
+            response = requests.post(webhook_url, json=payload, timeout=15)
+        except requests.RequestException:
+            raise RuntimeError(f"Discord request failed for part {part_number}") from None
+
+        if not 200 <= response.status_code < 300:
+            raise RuntimeError(f"Discord part {part_number}: HTTP {response.status_code}")
+        print(f"✅ Sent complete part {part_number}")
