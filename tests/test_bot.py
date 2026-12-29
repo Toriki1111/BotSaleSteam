@@ -45,3 +45,10 @@ class DiscordTests(unittest.TestCase):
             send_to_discord([self.deal])
         self.assertNotIn("private", str(error.exception))
         self.assertTrue(error.exception.__suppress_context__)
+
+    def test_batch_boundary(self, post):
+        post.return_value.status_code = 204
+        send_to_discord([self.deal] * 11)
+        parts = [call.kwargs["json"] for call in post.call_args_list]
+        self.assertEqual([len(p["embeds"]) for p in parts], [10, 1])
+        self.assertIn("Part 2/2", parts[1]["content"])
