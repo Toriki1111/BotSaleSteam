@@ -40,11 +40,11 @@ def send_to_discord(deals):
                 "color": 15158332, # Màu đỏ rực rỡ
                 "fields": [
                     {"name": "Original Price", "value": f"${deal['normalPrice']}", "inline": True},
-                    {"name": "Saled Price", "value": f"${deal['salePrice']}", "inline": True},
-                    {"name": "Saving", "value": f"📉 {deal['savings']}%", "inline": True}
+                    {"name": "Sale Price", "value": f"${deal['salePrice']}", "inline": True},
+                    {"name": "Discount", "value": f"📉 {deal['savings']}%", "inline": True}
                 ],
                 "image": {"url": f"https://cdn.cloudflare.steamstatic.com/steam/apps/{deal['steamAppID']}/header.jpg"},
-                "footer": {"text": "Data from Steam API"}
+                "footer": {"text": "Deals via CheapShark"}
             }
             embeds.append(embed)
 
@@ -53,7 +53,7 @@ def send_to_discord(deals):
         part_number = (i // 10) + 1
         total_parts = (len(deals) + 9) // 10
         
-        content_msg = f"📢 **NEWS STEAM DEAL - DATE {date_str} (Part {part_number}/{total_parts})** 📢\nCome get some today deals!" if i == 0 else f"--- NExt (Part {part_number}/{total_parts}) ---"
+        content_msg = f"📢 **STEAM DEALS - {date_str} (Part {part_number}/{total_parts})** 📢\nCheck out today's deals!" if i == 0 else f"--- Next (Part {part_number}/{total_parts}) ---"
 
         payload = {
             "content": content_msg,
