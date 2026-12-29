@@ -32,3 +32,9 @@ class DiscordTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 send_to_discord([self.deal])
         post.assert_not_called()
+
+    def test_rejection_stops_remaining_batches(self, post):
+        post.return_value.status_code = 429
+        with self.assertRaisesRegex(RuntimeError, "HTTP 429"):
+            send_to_discord([self.deal] * 11)
+        post.assert_called_once()
