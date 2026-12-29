@@ -1,10 +1,10 @@
 # 🎮 Steam Daily Deal Bot
 
-An automated bot that scans Steam deals with discounts of 90% or more and posts them to Discord every day. The project uses Python, the CheapShark API, and GitHub Actions for scheduled runs.
+An automated bot that scans Steam deals with discounts of 90% or more and posts them to Discord when triggered. The project uses Python, the CheapShark API, and GitHub Actions for manual runs.
 
 ## ✨ Features
 
-- Scans Steam deals on a daily GitHub Actions schedule.
+- Scans Steam deals on demand via GitHub Actions.
 - Filters games with `savings >= 90`.
 - Sorts deals by discount percentage in descending order.
 - Splits Discord messages into multiple parts, up to 10 deals per message.
@@ -62,13 +62,7 @@ Create a repository secret named `DISCORD_WEBHOOK_URL`:
 3. Set the name to `DISCORD_WEBHOOK_URL`.
 4. Paste your Discord webhook URL as the value.
 
-The workflow is defined in [.github/workflows/daily_check.yml](.github/workflows/daily_check.yml) and currently runs on this cron schedule:
-
-```yaml
-0 1 * * *
-```
-
-That corresponds to 08:00 AM Vietnam time when the offset is UTC+7.
+Open **Actions → Steam Daily Deal Bot → Run workflow** to start a scan. The workflow currently has no automatic schedule.
 
 ## 📣 Discord Output
 
