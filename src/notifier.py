@@ -12,9 +12,8 @@ def send_to_discord(deals):
     webhook_url = os.getenv("DISCORD_WEBHOOK_URL") or os.getenv("DISCORD_WEBHOOK")
     
     if not webhook_url:
-        print("❌ ERR: Cannot found Webhook URL in Secrets or in .env!")
-        return
-    
+        raise RuntimeError("Missing Discord webhook configuration")
+
     if not deals:
         print("ℹ️ No deal today")
         return
