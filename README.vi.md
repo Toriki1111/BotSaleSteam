@@ -1,10 +1,10 @@
 # Steam Daily Deal Bot
 
-Bot tu dong quet deal Steam co muc giam gia tu 90% tro len va gui thong bao vao Discord moi ngay. Du an dung Python, CheapShark API, va GitHub Actions de chay theo lich.
+Bot tu dong quet deal Steam co muc giam gia tu 90% tro len va gui thong bao vao Discord khi được kích hoạt. Du an dung Python, CheapShark API, va GitHub Actions để chạy thủ công.
 
 ## Tinh nang
 
-- Quet deal Steam moi ngay theo lich GitHub Actions.
+- Quet deal Steam thủ công qua GitHub Actions.
 - Loc cac game co `savings >= 90`.
 - Sap xep deal theo muc giam gia tu cao xuong thap.
 - Tu dong chia danh sach thanh nhieu tin nhan Discord, toi da 10 deal moi phan.
@@ -60,13 +60,7 @@ Tao repository secret ten `DISCORD_WEBHOOK_URL`:
 3. Dat ten `DISCORD_WEBHOOK_URL`.
 4. Dan Discord webhook URL vao gia tri secret.
 
-Workflow duoc dinh nghia trong [.github/workflows/daily_check.yml](.github/workflows/daily_check.yml) va hien dang chay theo cron:
-
-```yaml
-0 1 * * *
-```
-
-Moc nay tuong ung 08:00 sang gio Viet Nam trong dieu kien UTC+7.
+Vào **Actions → Steam Daily Deal Bot → Run workflow** để chạy thủ công. Workflow hiện chưa có lịch tự động.
 
 ## Dau ra Discord
 
