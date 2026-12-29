@@ -3,6 +3,7 @@ from unittest.mock import patch
 
 import requests
 
+from notifier import send_to_discord
 from steam_api import get_top_deals
 
 
@@ -19,3 +20,15 @@ class DealTests(unittest.TestCase):
         with self.assertRaises(requests.HTTPError):
             get_top_deals()
         get.return_value.json.assert_not_called()
+
+
+@patch.dict("os.environ", {"DISCORD_WEBHOOK_URL": "https://example.invalid/private"}, clear=True)
+@patch("notifier.requests.post")
+class DiscordTests(unittest.TestCase):
+    deal = dict(title="Game", steamAppID="1", normalPrice="10", salePrice="1", savings="90")
+
+    def test_missing_configuration(self, post):
+        with patch.dict("os.environ", {}, clear=True):
+            with self.assertRaises(RuntimeError):
+                send_to_discord([self.deal])
+        post.assert_not_called()
