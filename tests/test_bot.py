@@ -38,3 +38,10 @@ class DiscordTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "HTTP 429"):
             send_to_discord([self.deal] * 11)
         post.assert_called_once()
+
+    def test_timeout_hides_webhook(self, post):
+        post.side_effect = requests.Timeout("private")
+        with self.assertRaises(RuntimeError) as error:
+            send_to_discord([self.deal])
+        self.assertNotIn("private", str(error.exception))
+        self.assertTrue(error.exception.__suppress_context__)
