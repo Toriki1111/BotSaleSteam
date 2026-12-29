@@ -12,3 +12,10 @@ class DealTests(unittest.TestCase):
         get.return_value.json.return_value = []
         self.assertEqual(get_top_deals(), [])
         self.assertGreater(get.call_args.kwargs["timeout"], 0)
+
+    @patch("steam_api.requests.get")
+    def test_http_error_is_not_an_empty_sale(self, get):
+        get.return_value.raise_for_status.side_effect = requests.HTTPError()
+        with self.assertRaises(requests.HTTPError):
+            get_top_deals()
+        get.return_value.json.assert_not_called()
