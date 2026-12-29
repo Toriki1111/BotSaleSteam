@@ -9,6 +9,13 @@ from steam_api import get_top_deals
 
 class DealTests(unittest.TestCase):
     @patch("steam_api.requests.get")
+    def test_request_identifies_bot_to_cheapshark(self, get):
+        get.return_value.json.return_value = []
+        get_top_deals()
+        headers = get.call_args.kwargs.get("headers", {})
+        self.assertIn("BotSaleSteam/", headers.get("User-Agent", ""))
+
+    @patch("steam_api.requests.get")
     def test_empty_result_is_valid(self, get):
         get.return_value.json.return_value = []
         self.assertEqual(get_top_deals(), [])
