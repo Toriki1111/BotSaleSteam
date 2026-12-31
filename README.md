@@ -5,7 +5,8 @@ An automated bot that scans Steam deals with discounts of 90% or more and posts 
 ## ✨ Features
 
 - Scans Steam deals on demand via GitHub Actions.
-- Filters games with `savings >= 90`.
+- Accepts discounts from 90% through 100%, including free games.
+- Skips records missing a title, Steam app ID, price or valid discount.
 - Sorts deals by discount percentage in descending order.
 - Splits Discord messages into multiple parts, up to 10 deals per message.
 - Supports local execution with `.env` and GitHub deployment with Secrets.
@@ -90,6 +91,10 @@ If no deals meet the 90% threshold, the bot only writes a log message and does n
 
 - `DISCORD_WEBHOOK_URL`: primary webhook URL.
 - `DISCORD_WEBHOOK`: fallback variable still accepted by `src/notifier.py`.
+
+## Offline checks
+
+See [test instructions](tests/README.md) to verify filtering and delivery without sending Discord messages.
 
 ## 📦 Dependencies
 
