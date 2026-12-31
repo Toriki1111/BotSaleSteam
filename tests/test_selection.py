@@ -20,3 +20,8 @@ def deal(savings):
 class SelectionTests(unittest.TestCase):
     def test_threshold_is_inclusive(self):
         self.assertEqual(select_deals([deal("89.99"), deal("90")]), [deal("90")])
+
+    def test_numeric_order_and_stable_ties(self):
+        first = dict(deal("95"), title="First")
+        second = dict(deal("95"), title="Second")
+        self.assertEqual(select_deals([first, deal("100"), second]), [deal("100"), first, second])
