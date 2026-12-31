@@ -25,3 +25,7 @@ class SelectionTests(unittest.TestCase):
         first = dict(deal("95"), title="First")
         second = dict(deal("95"), title="Second")
         self.assertEqual(select_deals([first, deal("100"), second]), [deal("100"), first, second])
+
+    def test_bad_discounts_do_not_hide_valid_games(self):
+        rows = [None, {}, deal(None), deal("invalid"), deal("NaN"), deal("inf"), deal(101)]
+        self.assertEqual(select_deals(rows + [deal(91)]), [deal(91)])
