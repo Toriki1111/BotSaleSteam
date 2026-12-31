@@ -11,6 +11,10 @@ def select_deals(deals):
     for deal in deals:
         if not isinstance(deal, dict):
             continue
+        if any(not str(deal.get(key) or "").strip() for key in ("title", "steamAppID")):
+            continue
+        if any(deal.get(key) in (None, "") for key in ("normalPrice", "salePrice")):
+            continue
         try:
             savings = float(deal["savings"])
         except (KeyError, TypeError, ValueError, OverflowError):
