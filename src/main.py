@@ -7,8 +7,18 @@ load_dotenv()
 
 
 def select_deals(deals):
-    selected = [deal for deal in deals if float(deal["savings"]) >= 90]
-    return sorted(selected, key=lambda deal: float(deal["savings"]), reverse=True)
+    selected = []
+    for deal in deals:
+        if not isinstance(deal, dict):
+            continue
+        try:
+            savings = float(deal["savings"])
+        except (KeyError, TypeError, ValueError, OverflowError):
+            continue
+        if 90 <= savings <= 100:
+            selected.append((savings, deal))
+    selected.sort(key=lambda item: item[0], reverse=True)
+    return [deal for _, deal in selected]
 
 
 def main():
