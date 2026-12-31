@@ -37,3 +37,13 @@ class SelectionTests(unittest.TestCase):
                 broken = deal(95)
                 del broken[field]
                 self.assertEqual(select_deals([broken, free]), [free])
+
+
+@patch("main.send_to_discord")
+@patch("main.get_top_deals")
+class DeliveryTests(unittest.TestCase):
+    def test_no_delivery_without_qualifying_deals(self, get, send):
+        for rows in ([], [deal("80")]):
+            get.return_value = rows
+            main()
+        send.assert_not_called()
