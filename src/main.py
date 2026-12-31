@@ -29,7 +29,7 @@ def main():
     print("🚀 Bắt đầu quy trình quét deal Steam...")
     all_deals = get_top_deals()
     if not all_deals:
-        print("❌ Không tìm thấy deal nào hoặc lỗi API.")
+        print("ℹ️ CheapShark không trả về deal nào.")
         return
 
     hot_deals = select_deals(all_deals)
