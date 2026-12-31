@@ -29,3 +29,11 @@ class SelectionTests(unittest.TestCase):
     def test_bad_discounts_do_not_hide_valid_games(self):
         rows = [None, {}, deal(None), deal("invalid"), deal("NaN"), deal("inf"), deal(101)]
         self.assertEqual(select_deals(rows + [deal(91)]), [deal(91)])
+
+    def test_incomplete_embeds_are_excluded(self):
+        free = dict(deal(100), salePrice=0)
+        for field in ("title", "steamAppID", "normalPrice", "salePrice"):
+            with self.subTest(field=field):
+                broken = deal(95)
+                del broken[field]
+                self.assertEqual(select_deals([broken, free]), [free])
