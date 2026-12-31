@@ -47,3 +47,8 @@ class DeliveryTests(unittest.TestCase):
             get.return_value = rows
             main()
         send.assert_not_called()
+
+    def test_one_delivery_of_ranked_matches(self, get, send):
+        get.return_value = [deal(90), deal(70), None, deal(99)]
+        main()
+        send.assert_called_once_with([deal(99), deal(90)])
