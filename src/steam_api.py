@@ -9,4 +9,7 @@ def get_top_deals():
         timeout=15,
     )
     response.raise_for_status()
-    return response.json()
+    deals = response.json()
+    if not isinstance(deals, list):
+        raise ValueError("Expected a list of deals from CheapShark")
+    return deals
