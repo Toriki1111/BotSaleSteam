@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import patch
 
+from main import main, select_deals
 from steam_api import get_top_deals
 
 
@@ -10,3 +11,12 @@ class ResponseTests(unittest.TestCase):
         get.return_value.json.return_value = {"error": "unavailable"}
         with self.assertRaisesRegex(ValueError, "CheapShark"):
             get_top_deals()
+
+
+def deal(savings):
+    return dict(title="Game", steamAppID="10", normalPrice="10", salePrice="1", savings=savings)
+
+
+class SelectionTests(unittest.TestCase):
+    def test_threshold_is_inclusive(self):
+        self.assertEqual(select_deals([deal("89.99"), deal("90")]), [deal("90")])
