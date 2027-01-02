@@ -63,7 +63,9 @@ def send_to_discord(deals):
         
         # 5. Thực hiện gửi request
         try:
-            response = requests.post(webhook_url, json=payload, timeout=15)
+            response = requests.post(
+                webhook_url, json=payload, timeout=15, allow_redirects=False
+            )
         except requests.RequestException:
             raise RuntimeError(f"Discord request failed for part {part_number}") from None
 
