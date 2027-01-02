@@ -96,6 +96,13 @@ If no deals meet the 90% threshold, the bot only writes a log message and does n
 
 See [test instructions](tests/README.md) to verify filtering and delivery without sending Discord messages.
 
+## Partial Discord delivery
+
+The bot trims both webhook values and uses the fallback if the primary is blank.
+Use the direct webhook URL. Redirects stop delivery, as do other non-2xx responses.
+If part 2 fails, part 1 may already be visible. Check the channel before rerunning
+because a new run starts at part 1.
+
 ## 📦 Dependencies
 
 - `requests`
