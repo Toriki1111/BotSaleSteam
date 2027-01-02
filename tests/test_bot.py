@@ -80,3 +80,13 @@ class DiscordTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "HTTP 307"):
             send_to_discord([self.deal])
         self.assertIs(post.call_args.kwargs["allow_redirects"], False)
+
+    def test_exact_batches_keep_order_without_empty_tail(self, post):
+        post.return_value.status_code = 204
+        deals = [dict(self.deal, title=str(i)) for i in range(20)]
+        send_to_discord(deals)
+        parts = [call.kwargs["json"] for call in post.call_args_list]
+        self.assertEqual(len(parts), 2)
+        self.assertIn("Part 1/2", parts[0]["content"])
+        titles = [embed["title"] for part in parts for embed in part["embeds"]]
+        self.assertEqual(titles, [deal["title"] for deal in deals])
