@@ -59,3 +59,8 @@ class DiscordTests(unittest.TestCase):
         parts = [call.kwargs["json"] for call in post.call_args_list]
         self.assertEqual([len(p["embeds"]) for p in parts], [10, 1])
         self.assertIn("Part 2/2", parts[1]["content"])
+
+    def test_empty_batch_needs_no_configuration(self, post):
+        with patch.dict("os.environ", {}, clear=True):
+            send_to_discord([])
+        post.assert_not_called()
