@@ -89,6 +89,13 @@ Neu khong co deal dat nguong 90%, bot chi ghi log va khong gui thong bao Discord
 - `DISCORD_WEBHOOK_URL`: webhook URL chinh.
 - `DISCORD_WEBHOOK`: bien du phong, van duoc `src/notifier.py` chap nhan.
 
+## Khi chỉ gửi được một phần lên Discord
+
+Bot bỏ khoảng trắng ở hai đầu URL và dùng webhook dự phòng nếu URL chính để trống.
+Hãy dùng URL trực tiếp. Bot dừng khi gặp chuyển hướng hoặc phản hồi ngoài nhóm 2xx.
+Nếu phần 2 gặp lỗi, phần 1 có thể đã xuất hiện trong kênh. Kiểm tra kênh trước
+khi chạy lại vì bot sẽ gửi từ phần 1.
+
 ## Phu thuoc
 
 - `requests`
