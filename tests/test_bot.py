@@ -64,3 +64,13 @@ class DiscordTests(unittest.TestCase):
         with patch.dict("os.environ", {}, clear=True):
             send_to_discord([])
         post.assert_not_called()
+
+    def test_webhook_precedence_and_whitespace(self, post):
+        post.return_value.status_code = 204
+        fallback = "https://example.invalid/legacy"
+        primary = "https://example.invalid/main"
+        for value, expected in [("  ", fallback), (f" {primary} ", primary)]:
+            env = {"DISCORD_WEBHOOK_URL": value, "DISCORD_WEBHOOK": f" {fallback} "}
+            with self.subTest(value=value), patch.dict("os.environ", env):
+                send_to_discord([self.deal])
+                self.assertEqual(post.call_args.args[0], expected)
