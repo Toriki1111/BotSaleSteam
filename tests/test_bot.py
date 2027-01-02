@@ -1,5 +1,5 @@
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import requests
 
@@ -90,3 +90,9 @@ class DiscordTests(unittest.TestCase):
         self.assertIn("Part 1/2", parts[0]["content"])
         titles = [embed["title"] for part in parts for embed in part["embeds"]]
         self.assertEqual(titles, [deal["title"] for deal in deals])
+
+    def test_partial_failure_reports_batch_and_stops(self, post):
+        post.side_effect = [Mock(status_code=204), Mock(status_code=503)]
+        with self.assertRaisesRegex(RuntimeError, "part 2: HTTP 503"):
+            send_to_discord([self.deal] * 21)
+        self.assertEqual(post.call_count, 2)
