@@ -7,6 +7,9 @@ from dotenv import load_dotenv
 # Nạp biến môi trường từ .env (cho máy local)
 load_dotenv()
 
+BATCH_SIZE = 10
+
+
 def send_to_discord(deals):
     if not deals:
         print("ℹ️ No deal today")
@@ -29,10 +32,11 @@ def send_to_discord(deals):
 
     # 3. KỸ THUẬT CHIA NHÓM: Cứ 10 deal gửi 1 tin nhắn (Giới hạn của Discord)
     # range(start, stop, step) -> nhảy bước 10
-    for i in range(0, len(deals), 10):
-        chunk = deals[i:i + 10]
+    total_parts = (len(deals) + BATCH_SIZE - 1) // BATCH_SIZE
+    for part_number, i in enumerate(range(0, len(deals), BATCH_SIZE), start=1):
+        chunk = deals[i:i + BATCH_SIZE]
         embeds = []
-        
+
         for deal in chunk:
             # Tạo khung hiển thị (Embed) cho từng game
             embed = {
@@ -51,16 +55,14 @@ def send_to_discord(deals):
 
         # 4. Gom nhóm vào Payload
         # Nếu là nhóm đầu tiên (i=0) thì hiện tiêu đề to, các nhóm sau hiện tiêu đề phụ
-        part_number = (i // 10) + 1
-        total_parts = (len(deals) + 9) // 10
-        
+
         content_msg = f"📢 **STEAM DEALS - {date_str} (Part {part_number}/{total_parts})** 📢\nCheck out today's deals!" if i == 0 else f"--- Next (Part {part_number}/{total_parts}) ---"
 
         payload = {
             "content": content_msg,
             "embeds": embeds
         }
-        
+
         # 5. Thực hiện gửi request
         try:
             response = requests.post(
