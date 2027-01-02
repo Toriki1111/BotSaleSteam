@@ -13,7 +13,9 @@ def send_to_discord(deals):
         return
 
     # 1. Lấy Webhook URL từ GitHub Secrets hoặc .env
-    webhook_url = os.getenv("DISCORD_WEBHOOK_URL") or os.getenv("DISCORD_WEBHOOK")
+    webhook_url = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
+    if not webhook_url:
+        webhook_url = os.getenv("DISCORD_WEBHOOK", "").strip()
 
     if not webhook_url:
         raise RuntimeError("Missing Discord webhook configuration")
