@@ -8,15 +8,15 @@ from dotenv import load_dotenv
 load_dotenv()
 
 def send_to_discord(deals):
-    # 1. Lấy Webhook URL từ GitHub Secrets hoặc .env
-    webhook_url = os.getenv("DISCORD_WEBHOOK_URL") or os.getenv("DISCORD_WEBHOOK")
-    
-    if not webhook_url:
-        raise RuntimeError("Missing Discord webhook configuration")
-
     if not deals:
         print("ℹ️ No deal today")
         return
+
+    # 1. Lấy Webhook URL từ GitHub Secrets hoặc .env
+    webhook_url = os.getenv("DISCORD_WEBHOOK_URL") or os.getenv("DISCORD_WEBHOOK")
+
+    if not webhook_url:
+        raise RuntimeError("Missing Discord webhook configuration")
 
     # 2. Lấy ngày hiện tại theo múi giờ Việt Nam (ICT)
     vietnam_tz = pytz.timezone('Asia/Ho_Chi_Minh')
