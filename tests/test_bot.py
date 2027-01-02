@@ -74,3 +74,9 @@ class DiscordTests(unittest.TestCase):
             with self.subTest(value=value), patch.dict("os.environ", env):
                 send_to_discord([self.deal])
                 self.assertEqual(post.call_args.args[0], expected)
+
+    def test_redirect_is_not_delivery(self, post):
+        post.return_value.status_code = 307
+        with self.assertRaisesRegex(RuntimeError, "HTTP 307"):
+            send_to_discord([self.deal])
+        self.assertIs(post.call_args.kwargs["allow_redirects"], False)
